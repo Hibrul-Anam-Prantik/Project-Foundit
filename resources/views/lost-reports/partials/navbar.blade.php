@@ -8,6 +8,17 @@
             <a href="{{ route('lost-reports.index') }}" class="nav-btn" style="color: var(--primary-color);">
                 <i class="fas fa-list-ul"></i> My Lost Reports
             </a>
+            @if (\Illuminate\Support\Facades\Route::has('found-items.index'))
+                <a href="{{ route('found-items.index') }}" class="nav-btn" style="color: var(--primary-color);">
+                    <i class="fas fa-box-open"></i> Found Items
+                </a>
+            @endif
+            @if (\Illuminate\Support\Facades\Route::has('claims.index'))
+                <a href="{{ route('claims.index') }}" class="nav-btn" style="color: var(--primary-color);">
+                    <i class="fas fa-clipboard-check"></i>
+                    {{ auth()->user()->role === 'security' ? 'Claim Reviews' : 'My Claims' }}
+                </a>
+            @endif
             <a href="{{ route('lost-reports.create') }}" class="nav-btn post-lost">
                 <i class="fas fa-plus-circle"></i> Report Lost Item
             </a>
