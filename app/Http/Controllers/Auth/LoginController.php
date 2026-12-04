@@ -63,6 +63,9 @@ class LoginController extends Controller
     {
         return match ($role) {
             'student' => route('lost-reports.index'),
+            'security' => \Illuminate\Support\Facades\Route::has('found-items.index')
+                ? route('found-items.index')
+                : route('lost-reports.index'),
             default => route('lost-reports.index'),
         };
     }

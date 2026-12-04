@@ -123,6 +123,14 @@ class LostReport extends Model
     }
 
     /**
+     * Mark this lost item report as recovered.
+     */
+    public function markRecovered(): void
+    {
+        $this->update(['status' => self::STATUS_RECOVERED]);
+    }
+
+    /**
      * Resolve public URL for the uploaded photo if one exists.
      */
     public function getPhotoUrlAttribute(): ?string
