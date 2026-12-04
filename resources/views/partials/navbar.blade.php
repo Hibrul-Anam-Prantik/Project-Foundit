@@ -19,6 +19,11 @@
                     <i class="fas fa-bullhorn"></i> Notice Board
                 </a>
             @endif
+            @if (Route::has('transfer-manifests.index'))
+                <a href="{{ route('transfer-manifests.index') }}" class="nav-btn" style="color: var(--primary-color);">
+                    <i class="fas fa-truck-moving"></i> Transfer Manifests
+                </a>
+            @endif
 
             @if ($role === 'student')
                 <a href="{{ route('lost-reports.index') }}" class="nav-btn" style="color: var(--primary-color);">
