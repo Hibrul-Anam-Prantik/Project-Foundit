@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
 use Illuminate\View\View;
 
 class LoginController extends Controller
@@ -61,9 +62,16 @@ class LoginController extends Controller
      */
     private function homePathForRole(string $role): string
     {
-        return match ($role) {
-            'student' => route('lost-reports.index'),
-            default => route('lost-reports.index'),
-        };
+        // Students land on their lost reports.
+        if ($role === 'student') {
+            return route('lost-reports.index');
+        }
+
+        // Security/admin/coordinator land on the notice board when R9 exists.
+        if (Route::has('notices.index')) {
+            return route('notices.index');
+        }
+
+        return route('lost-reports.index');
     }
 }
