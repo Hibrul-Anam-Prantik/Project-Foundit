@@ -85,6 +85,50 @@ class TransferManifestTest extends TestCase
         $this->assertNotNull($confirmed->custody_confirmed_at);
     }
 
+    public function test_coordinator_can_edit_and_delete_a_confirmed_manifest(): void
+    {
+        $coordinator = User::factory()->create(['role' => 'coordinator']);
+        $security = User::factory()->create(['role' => 'security']);
+        $student = User::factory()->create(['role' => 'student']);
+        $item = LostReport::factory()->create(['user_id' => $student->id]);
+        $manifest = TransferManifest::factory()->create([
+            'coordinator_id' => $coordinator->id,
+            'security_staff_id' => $security->id,
+            'status' => TransferManifest::STATUS_CONFIRMED,
+            'submitted_at' => now()->subHour(),
+            'received_at' => now()->subMinutes(30),
+            'custody_confirmed_at' => now(),
+        ]);
+        $manifest->items()->create([
+            'item_name' => 'Old item',
+            'quantity' => 1,
+        ]);
+
+        $this->actingAs($coordinator)
+            ->get(route('transfer-manifests.index'))
+            ->assertOk()
+            ->assertSee(route('transfer-manifests.edit', $manifest))
+            ->assertSee(route('transfer-manifests.destroy', $manifest));
+
+        $this->actingAs($coordinator)
+            ->put(route('transfer-manifests.update', $manifest), [
+                'class_name' => 'Updated class',
+                'item_ids' => [$item->id],
+            ])
+            ->assertRedirect();
+
+        $updated = $manifest->fresh();
+        $this->assertSame('Updated class', $updated->class_name);
+        $this->assertSame(TransferManifest::STATUS_DRAFT, $updated->status);
+        $this->assertNull($updated->security_staff_id);
+        $this->assertNull($updated->custody_confirmed_at);
+
+        $this->actingAs($coordinator)
+            ->delete(route('transfer-manifests.destroy', $manifest))
+            ->assertRedirect(route('transfer-manifests.index'));
+        $this->assertDatabaseMissing('transfer_manifests', ['id' => $manifest->id]);
+    }
+
     public function test_students_cannot_create_or_confirm_manifests(): void
     {
         $student = User::factory()->create(['role' => 'student']);

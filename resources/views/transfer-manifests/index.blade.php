@@ -58,8 +58,13 @@
                         <p><i class="fas fa-clock"></i> {{ $manifest->created_at->format('M d, Y') }}</p>
                         <div class="tm-actions">
                             <a class="tm-btn tm-btn-outline tm-btn-sm" href="{{ route('transfer-manifests.show', $manifest) }}">View</a>
-                            @if(auth()->user()->hasRole('coordinator', 'admin') && $manifest->status !== 'confirmed')
+                            @if(auth()->user()->hasRole('coordinator', 'admin'))
                                 <a class="tm-btn tm-btn-outline tm-btn-sm" href="{{ route('transfer-manifests.edit', $manifest) }}">Edit</a>
+                                <form method="POST" action="{{ route('transfer-manifests.destroy', $manifest) }}" onsubmit="return confirm('Delete this manifest?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button class="tm-btn tm-btn-danger tm-btn-sm" type="submit">Delete</button>
+                                </form>
                             @endif
                         </div>
                     </article>

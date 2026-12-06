@@ -29,7 +29,7 @@
         </ul>
     </section>
     <div class="tm-actions">
-        @if(auth()->user()->hasRole('coordinator', 'admin') && $manifest->status !== 'confirmed')
+        @if(auth()->user()->hasRole('coordinator', 'admin'))
             <a class="tm-btn tm-btn-outline" href="{{ route('transfer-manifests.edit', $manifest) }}">Edit</a>
             @if($manifest->status === 'draft')
                 <form method="POST" action="{{ route('transfer-manifests.submit', $manifest) }}">@csrf @method('PATCH')<button class="tm-btn tm-btn-primary">Submit</button></form>
@@ -44,7 +44,7 @@
                 @endif
             @endif
         @endif
-        @if(auth()->user()->hasRole('coordinator', 'admin') && $manifest->status !== 'confirmed')
+        @if(auth()->user()->hasRole('coordinator', 'admin'))
             <form method="POST" action="{{ route('transfer-manifests.destroy', $manifest) }}" onsubmit="return confirm('Delete this manifest?')">@csrf @method('DELETE')<button class="tm-btn tm-btn-danger">Delete</button></form>
         @endif
         <a class="tm-btn tm-btn-outline" href="{{ route('transfer-manifests.index') }}">Back</a>

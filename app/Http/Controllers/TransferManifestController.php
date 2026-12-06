@@ -90,7 +90,6 @@ class TransferManifestController extends Controller
     {
         abort_unless($request->user()->hasRole('coordinator', 'admin'), 403);
         $this->authorizeOwner($request, $transferManifest);
-        abort_if($transferManifest->status === TransferManifest::STATUS_CONFIRMED, 403, 'A confirmed manifest cannot be edited.');
 
         $transferManifest->load('items');
         return view('transfer-manifests.edit', [
@@ -103,16 +102,26 @@ class TransferManifestController extends Controller
     {
         abort_unless($request->user()->hasRole('coordinator', 'admin'), 403);
         $this->authorizeOwner($request, $transferManifest);
-        abort_if($transferManifest->status === TransferManifest::STATUS_CONFIRMED, 403, 'A confirmed manifest cannot be edited.');
 
         $validated = $this->validatedData($request);
         DB::transaction(function () use ($request, $validated, $transferManifest) {
+            $wasConfirmed = $transferManifest->status === TransferManifest::STATUS_CONFIRMED;
             $transferManifest->update([
                 'class_name' => $validated['class_name'],
                 'security_desk' => $validated['security_desk'] ?? 'Main Security Desk',
                 'notes' => $validated['notes'] ?? null,
             ]);
             $this->syncItems($transferManifest, $validated['item_ids']);
+
+            if ($wasConfirmed) {
+                $transferManifest->update([
+                    'status' => TransferManifest::STATUS_DRAFT,
+                    'security_staff_id' => null,
+                    'submitted_at' => null,
+                    'received_at' => null,
+                    'custody_confirmed_at' => null,
+                ]);
+            }
 
             if ($request->boolean('send') && $transferManifest->status === TransferManifest::STATUS_DRAFT) {
                 $transferManifest->update([
@@ -130,7 +139,6 @@ class TransferManifestController extends Controller
     {
         abort_unless($request->user()->hasRole('coordinator', 'admin'), 403);
         $this->authorizeOwner($request, $transferManifest);
-        abort_if($transferManifest->status === TransferManifest::STATUS_CONFIRMED, 403, 'A confirmed manifest cannot be deleted.');
 
         $transferManifest->delete();
         return redirect()->route('transfer-manifests.index')
