@@ -24,6 +24,16 @@
                     <i class="fas fa-truck-moving"></i> Transfer Manifests
                 </a>
             @endif
+            @if ($role === 'admin' && Route::has('audit-logs.index'))
+                <a href="{{ route('audit-logs.index') }}" class="nav-btn" style="color: var(--primary-color);">
+                    <i class="fas fa-clipboard-list"></i> System Activity
+                </a>
+            @endif
+            @if ($role === 'admin' && Route::has('categories.index'))
+                <a href="{{ route('categories.index') }}" class="nav-btn" style="color: var(--primary-color);">
+                    <i class="fas fa-tags"></i> Categories
+                </a>
+            @endif
 
             @if ($role === 'student')
                 <a href="{{ route('lost-reports.index') }}" class="nav-btn" style="color: var(--primary-color);">

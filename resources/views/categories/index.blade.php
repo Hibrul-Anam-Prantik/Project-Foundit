@@ -7,6 +7,7 @@
 @endpush
 
 @section('content')
+    @include('partials.navbar')
     <div class="cat-page">
         <div class="cat-header">
             <div>

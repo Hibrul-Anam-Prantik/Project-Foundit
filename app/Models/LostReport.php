@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 
@@ -19,8 +20,32 @@ class LostReport extends Model
 {
     use HasFactory;
 
+    protected static function booted(): void
+    {
+        static::updated(function (LostReport $report): void {
+            if (! $report->wasChanged('status')) {
+                return;
+            }
+
+            $oldStatus = $report->getOriginal('status');
+            $newStatus = $report->status;
+
+            AuditLog::record(
+                AuditLog::EVENT_CLAIM_RESOLUTION,
+                "Lost report #{$report->id} status changed from "
+                    .(self::STATUSES[$oldStatus] ?? ucfirst($oldStatus)).' to '
+                    .(self::STATUSES[$newStatus] ?? ucfirst($newStatus)).'.',
+                $report,
+                ['status' => $oldStatus],
+                ['status' => $newStatus]
+            );
+        });
+    }
+
     public const STATUS_SEARCHING = 'searching';
+
     public const STATUS_MATCHED = 'matched';
+
     public const STATUS_RECOVERED = 'recovered';
 
     public const STATUSES = [
@@ -173,7 +198,7 @@ class LostReport extends Model
     {
         try {
             if (Schema::hasTable('categories')) {
-                $rows = \Illuminate\Support\Facades\DB::table('categories')
+                $rows = DB::table('categories')
                     ->where('is_active', true)
                     ->orderBy('name')
                     ->pluck('name', 'slug')
@@ -199,7 +224,7 @@ class LostReport extends Model
     {
         try {
             if (Schema::hasTable('buildings')) {
-                $buildings = \Illuminate\Support\Facades\DB::table('buildings')
+                $buildings = DB::table('buildings')
                     ->orderBy('name')
                     ->pluck('name')
                     ->toArray();

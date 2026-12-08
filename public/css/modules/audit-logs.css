@@ -1,0 +1,24 @@
+.al-shell { min-height:100vh; }
+.al-main { max-width:1400px; margin:2rem auto; padding:0 1.5rem; }
+.al-header { display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1.5rem; }
+.al-header h1 { margin:0 0 .25rem; color:#1f2937; }
+.al-header p { color:#6b7280; }
+.al-button { display:inline-flex; align-items:center; justify-content:center; gap:.45rem; border:1px solid transparent; border-radius:8px; padding:.65rem 1rem; font-family:inherit; font-size:.9rem; font-weight:600; text-decoration:none; cursor:pointer; }
+.al-button-primary { background:var(--primary-color); color:#fff; }
+.al-button-outline { border-color:#d1d5db; color:#374151; background:#fff; }
+.al-filters { display:flex; flex-wrap:wrap; align-items:end; gap:.9rem; padding:1.15rem; margin-bottom:1.25rem; border-radius:10px; background:#fff; box-shadow:var(--shadow); }
+.al-filters label { flex:1 1 175px; color:#4b5563; font-size:.85rem; font-weight:600; }
+.al-filters input,.al-filters select { display:block; box-sizing:border-box; width:100%; margin-top:.35rem; padding:.65rem .75rem; border:1px solid var(--border-color); border-radius:7px; background:#fff; font:inherit; }
+.al-filter-actions { display:flex; gap:.5rem; }
+.al-table-wrap { overflow-x:auto; background:#fff; border-radius:10px; box-shadow:var(--shadow); }
+.al-table { width:100%; border-collapse:collapse; text-align:left; }
+.al-table th,.al-table td { padding:.85rem 1rem; border-bottom:1px solid #e5e7eb; vertical-align:top; }
+.al-table th { background:#f9fafb; color:#374151; font-size:.82rem; text-transform:uppercase; letter-spacing:.03em; }
+.al-table td small { display:block; margin-top:.2rem; color:#6b7280; }
+.al-event { display:inline-block; padding:.3rem .55rem; border-radius:999px; background:#eff6ff; color:#1e40af; font-size:.8rem; font-weight:700; white-space:nowrap; }
+.al-table details { min-width:140px; }
+.al-table summary { cursor:pointer; color:var(--primary-color); }
+.al-table pre { max-width:350px; overflow:auto; padding:.5rem; background:#f9fafb; font-size:.75rem; white-space:pre-wrap; }
+.al-empty { padding:3rem; text-align:center; background:#fff; border-radius:10px; box-shadow:var(--shadow); color:#6b7280; }
+.al-pagination { margin-top:1.25rem; }
+@media(max-width:700px) { .al-header { align-items:flex-start; flex-direction:column; } }

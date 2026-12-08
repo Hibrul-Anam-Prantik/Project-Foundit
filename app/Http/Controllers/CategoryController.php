@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AuditLog;
 use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -44,7 +45,14 @@ class CategoryController extends Controller
 
         // Only these validated keys are passed, which matches $fillable on the
         // model and blocks any extra field a user might try to post.
-        Category::create($validated);
+        $category = Category::create($validated);
+        AuditLog::record(
+            AuditLog::EVENT_POLICY_CHANGED,
+            "Item classification policy created: {$category->name}.",
+            $category,
+            null,
+            $category->only(['name', 'description'])
+        );
 
         return redirect()
             ->route('categories.index')
@@ -78,7 +86,15 @@ class CategoryController extends Controller
             'description' => ['nullable', 'string'],
         ]);
 
+        $oldValues = $category->only(['name', 'description']);
         $category->update($validated);
+        AuditLog::record(
+            AuditLog::EVENT_POLICY_CHANGED,
+            "Item classification policy updated: {$category->name}.",
+            $category,
+            $oldValues,
+            $category->only(['name', 'description'])
+        );
 
         return redirect()
             ->route('categories.index')
@@ -92,6 +108,14 @@ class CategoryController extends Controller
      */
     public function destroy(Category $category)
     {
+        $oldValues = $category->only(['name', 'description']);
+        AuditLog::record(
+            AuditLog::EVENT_POLICY_CHANGED,
+            "Item classification policy deleted: {$category->name}.",
+            $category,
+            $oldValues,
+            null
+        );
         $category->delete();
 
         return redirect()
