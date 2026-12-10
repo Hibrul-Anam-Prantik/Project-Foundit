@@ -4,14 +4,21 @@
     $role = auth()->user()->role;
     $hasNoticeBoard = Route::has('notices.index');
 
-    // R13 is demoed on its own, so its pages must not link to other modules.
+    // R13 and R11 are demoed on their own, so their pages must not link to
+    // other modules. The logo still works and points back to that module.
     $onLocations = request()->routeIs('locations.*');
+    $onBins = request()->routeIs('bins.*');
 
-    $showNoticeBoard = $hasNoticeBoard && ! $onLocations;
+    $showNoticeBoard = $hasNoticeBoard && ! $onLocations && ! $onBins;
     $noticeBoardUrl = $hasNoticeBoard ? route('notices.index') : route('lost-reports.index');
-    $homeUrl = $onLocations
-        ? route('locations.index')
-        : ($role === 'student' ? route('lost-reports.index') : $noticeBoardUrl);
+
+    if ($onLocations) {
+        $homeUrl = route('locations.index');
+    } elseif ($onBins) {
+        $homeUrl = route('bins.index');
+    } else {
+        $homeUrl = $role === 'student' ? route('lost-reports.index') : $noticeBoardUrl;
+    }
 @endphp
 
 <header>
