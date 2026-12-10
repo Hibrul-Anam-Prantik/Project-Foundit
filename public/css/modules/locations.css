@@ -1,0 +1,389 @@
+/* ==========================================================
+   Module R13: Campus Locations Stylesheet (Isolated)
+   Reuses the FoundIT design tokens from /css/style.css and
+   keeps every rule scoped under .loc-* so it cannot leak into
+   other feature modules.
+   ========================================================== */
+
+.loc-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.loc-main {
+    flex: 1;
+    width: 100%;
+    max-width: 1280px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+.loc-main-narrow {
+    max-width: 860px;
+}
+
+.loc-header-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.loc-title-block h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 0.25rem;
+}
+
+.loc-title-block p {
+    color: #6b7280;
+    font-size: 0.95rem;
+}
+
+/* Buttons */
+.loc-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.15rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    font-family: inherit;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.loc-btn-primary {
+    background: var(--primary-color);
+    color: #fff;
+}
+.loc-btn-primary:hover {
+    background: #00477a;
+}
+
+.loc-btn-accent {
+    background: var(--accent-color);
+    color: #fff;
+}
+.loc-btn-accent:hover {
+    background: #e65a5a;
+}
+
+.loc-btn-outline {
+    background: #fff;
+    color: #374151;
+    border-color: #d1d5db;
+}
+.loc-btn-outline:hover {
+    background: #f3f4f6;
+}
+
+/* Alerts */
+.loc-alert {
+    padding: 0.85rem 1.1rem;
+    border-radius: 8px;
+    margin-bottom: 1.25rem;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.loc-alert-success {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+}
+
+.loc-alert-error {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+}
+
+/* Summary cards */
+.loc-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+}
+
+.loc-stat-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 1.1rem 1.25rem;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--primary-color);
+}
+
+.loc-stat-card.buildings { border-left-color: var(--primary-color); }
+.loc-stat-card.rooms { border-left-color: var(--success-color); }
+.loc-stat-card.floors { border-left-color: var(--accent-color); }
+
+.loc-stat-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #6b7280;
+    margin-bottom: 0.35rem;
+}
+
+.loc-stat-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+/* Building grid */
+.loc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.25rem;
+}
+
+.loc-card {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.loc-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+
+.loc-card-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 0.25rem;
+}
+
+.loc-room-count {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #374151;
+    background: #f3f4f6;
+    border-radius: 999px;
+    padding: 0.25rem 0.65rem;
+}
+
+.loc-room-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.loc-room {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.55rem 0.65rem;
+    background: #f9fafb;
+    border: 1px solid #eef0f3;
+    border-radius: 8px;
+}
+
+.loc-room-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: #374151;
+}
+
+.loc-room-label i {
+    color: var(--primary-color);
+}
+
+.loc-room-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.loc-room-actions form {
+    margin: 0;
+}
+
+.loc-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    border: 1px solid #d1d5db;
+    background: #fff;
+    color: #374151;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.2s ease;
+}
+
+.loc-icon-btn:hover {
+    background: var(--secondary-color);
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.loc-icon-danger:hover {
+    background: #fef2f2;
+    border-color: #fca5a5;
+    color: #b91c1c;
+}
+
+.loc-room-empty {
+    color: #6b7280;
+    font-size: 0.9rem;
+    background: #f9fafb;
+    border: 1px dashed #d1d5db;
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+}
+
+/* Empty state */
+.loc-empty {
+    background: #fff;
+    border: 1px dashed #d1d5db;
+    border-radius: 10px;
+    padding: 3rem 1.5rem;
+    text-align: center;
+    color: #6b7280;
+}
+
+.loc-empty i {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 0.75rem;
+}
+
+.loc-empty h3 {
+    color: #111827;
+    font-size: 1.15rem;
+    margin-bottom: 0.35rem;
+}
+
+.loc-empty p {
+    margin-bottom: 1.25rem;
+    font-size: 0.95rem;
+}
+
+/* Panels and forms */
+.loc-panel {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.loc-form-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 1rem;
+}
+
+.loc-field label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #374151;
+    margin-bottom: 0.35rem;
+}
+
+.loc-required {
+    color: #dc2626;
+}
+
+.loc-field input,
+.loc-field select {
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    background: #fff;
+}
+
+.loc-field select {
+    cursor: pointer;
+}
+
+/* A field that sits on its own, like the building dropdown. */
+.loc-field-block {
+    margin-bottom: 1.15rem;
+}
+
+.loc-field input:focus,
+.loc-field select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 90, 156, 0.12);
+}
+
+.loc-field-error {
+    color: #b91c1c;
+    font-size: 0.82rem;
+    margin-top: 0.35rem;
+}
+
+.loc-field-hint {
+    color: #6b7280;
+    font-size: 0.8rem;
+    margin-top: 0.35rem;
+}
+
+.loc-form-footer {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.25rem;
+}
+
+/* Narrow screens */
+@media (max-width: 700px) {
+    .loc-main {
+        margin: 1.25rem auto;
+        padding: 0 1rem;
+    }
+
+    .loc-stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .loc-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .loc-form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .loc-panel {
+        padding: 1.1rem;
+    }
+}

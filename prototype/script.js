@@ -5,7 +5,7 @@ let allItems = [
         type: "lost", // 'lost' or 'found'
         title: "Lost Black Wallet",
         category: "accessories",
-        location: "UB2 Cafeteria",
+        location: "Main Campus Cafeteria",
         date: "2025-11-07T14:30:00Z", // ISO 8601 format
         description: "Standard black leather wallet. Contains student ID and some cash.",
         hiddenDetail: "Has a small 'P' keychain inside",
@@ -29,7 +29,7 @@ let allItems = [
         type: "lost",
         title: "Lost CSE110 Textbook",
         category: "books",
-        location: "UB5 8th floor, near lift",
+        location: "Main Campus 8th floor, near lift",
         date: "2025-11-06T11:00:00Z",
         description: "My 'Structured Programming Language' book. Has a red cover.",
         hiddenDetail: "My name 'Asif' is written on the first page.",

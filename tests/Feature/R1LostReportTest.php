@@ -39,7 +39,7 @@ class R1LostReportTest extends TestCase
             'category' => 'electronics',
             'description' => '65W USB-C power adapter left near power outlet in lecture hall.',
             'lost_date' => now()->subDay()->toDateString(),
-            'location' => 'UB2 Building',
+            'location' => 'Main Campus',
             'photo' => $photo,
         ]);
 

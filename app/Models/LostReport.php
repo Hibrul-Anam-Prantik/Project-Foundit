@@ -47,11 +47,11 @@ class LostReport extends Model
      */
     public const DEFAULT_LOCATIONS = [
         'Main Cafeteria',
-        'Library (Level 3)',
+        'Ayesha Abed Library',
         'Auditorium',
-        'UB2 Building',
-        'UB6 Building',
-        'Lecture Theatre 1',
+        'Main Campus',
+        'Annex Building',
+        'Rooftop Green Lawn',
         'Campus Courtyard',
     ];
 
@@ -191,7 +191,7 @@ class LostReport extends Model
     }
 
     /**
-     * Provide campus location suggestions, adopting R13's `buildings` table if present.
+     * Provide campus location suggestions, adopting R13's building/room tables if present.
      *
      * @return array<int, string>
      */
@@ -199,13 +199,35 @@ class LostReport extends Model
     {
         try {
             if (Schema::hasTable('buildings')) {
-                $buildings = \Illuminate\Support\Facades\DB::table('buildings')
-                    ->orderBy('name')
-                    ->pluck('name')
-                    ->toArray();
+                $hasRooms = Schema::hasTable('rooms');
 
-                if (! empty($buildings)) {
-                    return $buildings;
+                $query = \Illuminate\Support\Facades\DB::table('buildings')
+                    ->orderBy('buildings.name');
+
+                // When R13 rooms exist, suggest each specific room. Buildings
+                // with no rooms still appear as a single building-level option.
+                if ($hasRooms) {
+                    $query->leftJoin('rooms', 'rooms.building_id', '=', 'buildings.id')
+                        ->orderBy('rooms.floor')
+                        ->orderBy('rooms.room_number');
+                }
+
+                $columns = $hasRooms
+                    ? ['buildings.name as building', 'rooms.floor', 'rooms.room_number']
+                    : ['buildings.name as building'];
+
+                $locations = [];
+
+                foreach ($query->get($columns) as $row) {
+                    // The room code (e.g. 08A-10C) already contains the floor,
+                    // so the building name plus the code is enough.
+                    $locations[] = $hasRooms && $row->room_number !== null
+                        ? $row->building.' - '.$row->room_number
+                        : $row->building;
+                }
+
+                if (! empty($locations)) {
+                    return array_values(array_unique($locations));
                 }
             }
         } catch (\Throwable) {
