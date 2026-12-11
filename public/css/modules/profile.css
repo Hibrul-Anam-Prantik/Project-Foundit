@@ -1,0 +1,169 @@
+/* ==========================================================
+   Module R12: Student Profile & Notifications Stylesheet
+   Extends FoundIT design tokens from /css/style.css without
+   modifying shared stylesheets to prevent Git merge conflicts.
+   ========================================================== */
+
+.pr-shell { min-height: 100vh; display: flex; flex-direction: column; }
+
+.pr-main {
+    flex: 1;
+    width: 100%;
+    max-width: 1120px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+.pr-header-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.pr-title-block h1 { font-size: 1.75rem; font-weight: 700; color: #1f2937; margin-bottom: 0.25rem; }
+.pr-title-block p  { color: #6b7280; font-size: 0.95rem; }
+
+.pr-tabs {
+    display: flex;
+    gap: 0.5rem;
+    border-bottom: 2px solid #e5e7eb;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.pr-tab {
+    padding: 0.65rem 1.15rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #6b7280;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    text-decoration: none;
+}
+
+.pr-tab:hover { color: var(--primary-color); }
+.pr-tab.is-active {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+}
+
+.pr-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.15rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.pr-btn-primary { background: var(--primary-color); color: #fff; }
+.pr-btn-primary:hover { background: #00477a; }
+.pr-btn-outline { background: #fff; color: #374151; border-color: #d1d5db; }
+.pr-btn-outline:hover { background: #f3f4f6; }
+
+.pr-alert {
+    padding: 0.85rem 1.1rem;
+    border-radius: 8px;
+    margin-bottom: 1.25rem;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+.pr-alert-success { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+.pr-alert-error   { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+
+.pr-panel {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    padding: 1.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.pr-panel h2 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.pr-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.pr-field-full { grid-column: 1 / -1; }
+
+.pr-field label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #374151;
+    margin-bottom: 0.4rem;
+}
+
+.pr-field input[type="text"],
+.pr-field input[type="email"] {
+    width: 100%;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: #111827;
+    background: #fff;
+}
+
+.pr-field input[disabled] {
+    background: #f3f4f6;
+    color: #6b7280;
+}
+
+.pr-field-error { color: #dc2626; font-size: 0.82rem; margin-top: 0.3rem; }
+
+.pr-toggle-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 1rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    margin-bottom: 0.9rem;
+    background: #f9fafb;
+}
+
+.pr-toggle-card input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 0.2rem;
+}
+
+.pr-table-wrap { overflow-x: auto; }
+.pr-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.pr-table th, .pr-table td {
+    padding: 0.8rem 0.9rem;
+    text-align: left;
+    border-bottom: 1px solid #f3f4f6;
+}
+.pr-table th {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #6b7280;
+    background: #f9fafb;
+}
+
+@media (max-width: 768px) {
+    .pr-form-grid { grid-template-columns: 1fr; }
+}

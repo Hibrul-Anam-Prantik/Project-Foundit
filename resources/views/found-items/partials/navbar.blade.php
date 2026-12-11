@@ -22,6 +22,18 @@
                 </a>
             @endif
 
+            @if (\Illuminate\Support\Facades\Route::has('bounties.index') && auth()->user()->role === 'student')
+                <a href="{{ route('bounties.index') }}" class="nav-btn" style="color: var(--primary-color);">
+                    <i class="fas fa-award"></i> Bounty Board
+                </a>
+            @endif
+
+            @if (\Illuminate\Support\Facades\Route::has('profile.show'))
+                <a href="{{ route('profile.show') }}" class="nav-btn" style="color: var(--primary-color);">
+                    <i class="fas fa-user"></i> Profile
+                </a>
+            @endif
+
             <a href="{{ route('found-items.create') }}" class="nav-btn post-found">
                 <i class="fas fa-plus-circle"></i> Register Found Item
             </a>

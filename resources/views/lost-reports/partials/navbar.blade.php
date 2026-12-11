@@ -19,6 +19,16 @@
                     {{ auth()->user()->role === 'security' ? 'Claim Reviews' : 'My Claims' }}
                 </a>
             @endif
+            @if (\Illuminate\Support\Facades\Route::has('bounties.index'))
+                <a href="{{ route('bounties.index') }}" class="nav-btn" style="color: var(--primary-color);">
+                    <i class="fas fa-award"></i> Bounty Board
+                </a>
+            @endif
+            @if (\Illuminate\Support\Facades\Route::has('profile.show'))
+                <a href="{{ route('profile.show') }}" class="nav-btn" style="color: var(--primary-color);">
+                    <i class="fas fa-user"></i> Profile
+                </a>
+            @endif
             <a href="{{ route('lost-reports.create') }}" class="nav-btn post-lost">
                 <i class="fas fa-plus-circle"></i> Report Lost Item
             </a>
