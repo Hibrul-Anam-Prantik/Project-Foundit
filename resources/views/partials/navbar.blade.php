@@ -24,6 +24,16 @@
                     <i class="fas fa-truck-moving"></i> Transfer Manifests
                 </a>
             @endif
+            @if (Route::has('found-posts.index'))
+                <a href="{{ route('found-posts.index') }}" class="nav-btn" style="color: var(--primary-color);">
+                    <i class="fas fa-box-open"></i> Found Items
+                </a>
+            @endif
+            @if (in_array($role, ['coordinator', 'admin'], true) && Route::has('department-assets.index'))
+                <a href="{{ route('department-assets.index') }}" class="nav-btn" style="color: var(--primary-color);">
+                    <i class="fas fa-building"></i> Department Property
+                </a>
+            @endif
             @if ($role === 'admin' && Route::has('audit-logs.index'))
                 <a href="{{ route('audit-logs.index') }}" class="nav-btn" style="color: var(--primary-color);">
                     <i class="fas fa-clipboard-list"></i> System Activity
