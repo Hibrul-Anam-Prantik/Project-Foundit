@@ -17,11 +17,23 @@
         <textarea name="notes" maxlength="2000">{{ old('notes', $manifest->notes ?? '') }}</textarea>
     </label>
     <fieldset>
-        <legend>Items to transfer</legend>
-        @foreach($items as $item)
+        <legend>Class inventory</legend>
+        @forelse($foundItems as $item)
+            <label class="tm-check">
+                <input type="checkbox" name="found_item_ids[]" value="{{ $item->id }}"
+                    @checked(in_array((string) $item->id, array_map('strval', old('found_item_ids', $editing ? $manifest->items->pluck('found_item_id')->filter()->all() : [])), true))>
+                {{ $item->item_name }} — {{ $item->roomSweep->class_name }}, {{ $item->roomSweep->room_name }}
+            </label>
+        @empty
+            <p>No items are currently available in class inventory.</p>
+        @endforelse
+    </fieldset>
+    <fieldset>
+        <legend>Student lost reports</legend>
+        @foreach($lostItems as $item)
             <label class="tm-check">
                 <input type="checkbox" name="item_ids[]" value="{{ $item->id }}"
-                    @checked(in_array($item->id, old('item_ids', $editing ? $manifest->items->pluck('lost_report_id')->all() : []), true))>
+                    @checked(in_array((string) $item->id, array_map('strval', old('item_ids', $editing ? $manifest->items->pluck('lost_report_id')->filter()->all() : [])), true))>
                 {{ $item->item_name }} - {{ $item->location }}
             </label>
         @endforeach

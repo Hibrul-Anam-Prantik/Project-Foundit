@@ -24,6 +24,11 @@
                     <i class="fas fa-truck-moving"></i> Transfer Manifests
                 </a>
             @endif
+            @if (in_array($role, ['coordinator', 'admin'], true) && Route::has('sweeps.index'))
+                <a href="{{ route('sweeps.index') }}" class="nav-btn" style="color: var(--primary-color);">
+                    <i class="fas fa-clipboard-check"></i> Room Sweeps
+                </a>
+            @endif
             @if (Route::has('found-posts.index'))
                 <a href="{{ route('found-posts.index') }}" class="nav-btn" style="color: var(--primary-color);">
                     <i class="fas fa-box-open"></i> Found Items

@@ -13,6 +13,7 @@ class TransferManifestItem extends Model
     protected $fillable = [
         'transfer_manifest_id',
         'lost_report_id',
+        'found_item_id',
         'item_name',
         'category',
         'quantity',
@@ -30,5 +31,10 @@ class TransferManifestItem extends Model
     public function lostReport(): BelongsTo
     {
         return $this->belongsTo(LostReport::class);
+    }
+
+    public function foundItem(): BelongsTo
+    {
+        return $this->belongsTo(FoundItem::class);
     }
 }
