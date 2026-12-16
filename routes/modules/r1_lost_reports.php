@@ -14,7 +14,13 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::middleware(['auth', 'role:student'])->group(function () {
-    Route::resource('lost-reports', LostReportController::class);
+    Route::get('lost-reports/create', [LostReportController::class, 'create'])
+        ->middleware('not-banned')
+        ->name('lost-reports.create');
+    Route::post('lost-reports', [LostReportController::class, 'store'])
+        ->middleware('not-banned')
+        ->name('lost-reports.store');
+    Route::resource('lost-reports', LostReportController::class)->except(['create', 'store']);
     Route::patch('lost-reports/{lost_report}/status', [LostReportController::class, 'updateStatus'])
         ->name('lost-reports.update-status');
 });

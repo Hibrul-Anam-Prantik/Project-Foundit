@@ -49,6 +49,11 @@
                     <i class="fas fa-tags"></i> Categories
                 </a>
             @endif
+            @if ($role === 'admin' && Route::has('bans.index'))
+                <a href="{{ route('bans.index') }}" class="nav-btn" style="color: var(--primary-color);">
+                    <i class="fas fa-user-slash"></i> User Bans
+                </a>
+            @endif
 
             @if ($role === 'student')
                 <a href="{{ route('lost-reports.index') }}" class="nav-btn" style="color: var(--primary-color);">

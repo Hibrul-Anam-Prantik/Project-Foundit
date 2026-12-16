@@ -70,6 +70,16 @@ class User extends Authenticatable
         return $this->hasMany(AuditLog::class, 'actor_id');
     }
 
+    public function banRecords(): HasMany
+    {
+        return $this->hasMany(BanRecord::class);
+    }
+
+    public function isBanned(): bool
+    {
+        return $this->banRecords()->active()->exists();
+    }
+
     /**
      * Check whether this user has one of the given roles.
      * Example: $user->hasRole('security', 'admin').

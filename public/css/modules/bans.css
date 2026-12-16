@@ -1,0 +1,29 @@
+.bn-shell { min-height:100vh; }
+.bn-main { max-width:1200px; margin:2rem auto; padding:0 1.5rem; }
+.bn-narrow { max-width:760px; }
+.bn-header { display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1.5rem; }
+.bn-header h1,.bn-main h1 { margin-bottom:.3rem; color:#1f2937; }
+.bn-header p { color:#6b7280; }
+.bn-btn { display:inline-flex; align-items:center; justify-content:center; padding:.55rem .85rem; border:1px solid transparent; border-radius:8px; font-family:inherit; font-size:.9rem; font-weight:600; text-decoration:none; cursor:pointer; }
+.bn-btn-primary { background:var(--primary-color); color:#fff; }
+.bn-btn-outline { background:#fff; border-color:#d1d5db; color:#374151; }
+.bn-btn-danger { background:#dc2626; color:#fff; }
+.bn-alert { padding:.85rem 1rem; margin:1rem 0; border-radius:8px; background:#ecfdf5; border:1px solid #a7f3d0; color:#065f46; }
+.bn-alert-error { background:#fef2f2; border-color:#fecaca; color:#991b1b; }
+.bn-form,.bn-empty,.bn-table-wrap { padding:1.25rem; border-radius:10px; background:#fff; box-shadow:var(--shadow); }
+.bn-form label { display:block; margin-bottom:1rem; font-weight:600; }
+.bn-form input,.bn-form select,.bn-form textarea { box-sizing:border-box; width:100%; margin-top:.4rem; padding:.7rem; border:1px solid var(--border-color); border-radius:8px; font:inherit; }
+.bn-form textarea { min-height:120px; }
+.bn-form small { display:block; margin-top:.35rem; color:#6b7280; font-weight:400; }
+.bn-actions { display:flex; align-items:center; flex-wrap:wrap; gap:.6rem; }
+.bn-actions form { margin:0; }
+.bn-table { width:100%; border-collapse:collapse; text-align:left; }
+.bn-table th,.bn-table td { padding:.8rem; border-bottom:1px solid #e5e7eb; vertical-align:top; }
+.bn-table td small { display:block; color:#6b7280; }
+.bn-status { display:inline-block; padding:.25rem .55rem; border-radius:999px; font-size:.8rem; font-weight:700; }
+.bn-status.is-active { background:#fee2e2; color:#991b1b; }
+.bn-status.is-expired { background:#e5e7eb; color:#374151; }
+.bn-table-wrap { overflow-x:auto; }
+.bn-empty { text-align:center; }
+.bn-main nav[role="navigation"] { margin-top:1rem; }
+@media(max-width:700px) { .bn-header { align-items:flex-start; flex-direction:column; } }

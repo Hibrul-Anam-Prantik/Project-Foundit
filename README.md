@@ -12,3 +12,7 @@ missing from **Department Property**. Authenticated users can post found items;
 a post with the same item name and category as a missing department asset
 creates an in-app alert for that department. Matched university property uses
 the department alert flow rather than a student claim.
+
+System admins can manage timed or permanent ban records from **User Bans**.
+Active bans block the affected account from submitting lost reports and found
+posts; expired or removed bans no longer block submissions.

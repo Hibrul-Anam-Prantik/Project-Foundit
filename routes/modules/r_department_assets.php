@@ -19,7 +19,11 @@ Route::middleware(['auth', 'role:coordinator,admin'])->group(function () {
 
 Route::middleware('auth')->group(function () {
     Route::get('found-posts', [FoundPostController::class, 'index'])->name('found-posts.index');
-    Route::get('found-posts/create', [FoundPostController::class, 'create'])->name('found-posts.create');
-    Route::post('found-posts', [FoundPostController::class, 'store'])->name('found-posts.store');
+    Route::get('found-posts/create', [FoundPostController::class, 'create'])
+        ->middleware('not-banned')
+        ->name('found-posts.create');
+    Route::post('found-posts', [FoundPostController::class, 'store'])
+        ->middleware('not-banned')
+        ->name('found-posts.store');
     Route::get('found-posts/{foundPost}', [FoundPostController::class, 'show'])->name('found-posts.show');
 });
