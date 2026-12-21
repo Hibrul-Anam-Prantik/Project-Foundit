@@ -28,7 +28,7 @@
                 </a>
             @endif
 
-            @if (\Illuminate\Support\Facades\Route::has('profile.show'))
+            @if (\Illuminate\Support\Facades\Route::has('profile.show') && auth()->user()->role === 'student')
                 <a href="{{ route('profile.show') }}" class="nav-btn" style="color: var(--primary-color);">
                     <i class="fas fa-user"></i> Profile
                 </a>
