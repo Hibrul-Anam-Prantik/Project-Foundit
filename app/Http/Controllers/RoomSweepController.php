@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\FoundItem;
+use App\Models\SweepItem;
 use App\Models\RoomSweep;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -17,7 +17,7 @@ class RoomSweepController extends Controller
         $user = $request->user();
         $query = RoomSweep::query()->withCount([
             'foundItems',
-            'foundItems as in_class_count' => fn ($items) => $items->where('status', FoundItem::STATUS_IN_CLASS),
+            'foundItems as in_class_count' => fn ($items) => $items->where('status', SweepItem::STATUS_IN_CLASS),
         ]);
 
         if (! $user->hasRole('admin')) {
@@ -32,10 +32,10 @@ class RoomSweepController extends Controller
                     ->orWhere('room_name', 'like', "%{$term}%");
             });
         }
-        if (($filters['inventory'] ?? '') === FoundItem::STATUS_IN_CLASS) {
+        if (($filters['inventory'] ?? '') === SweepItem::STATUS_IN_CLASS) {
             $query->whereHas('foundItems', fn ($items) => $items->inClass());
-        } elseif (($filters['inventory'] ?? '') === FoundItem::STATUS_TRANSFERRED) {
-            $query->whereHas('foundItems', fn ($items) => $items->where('status', FoundItem::STATUS_TRANSFERRED));
+        } elseif (($filters['inventory'] ?? '') === SweepItem::STATUS_TRANSFERRED) {
+            $query->whereHas('foundItems', fn ($items) => $items->where('status', SweepItem::STATUS_TRANSFERRED));
         }
 
         $sweeps = $query->latest('swept_at')->paginate(10)->withQueryString();
@@ -117,7 +117,7 @@ class RoomSweepController extends Controller
             'swept_at' => ['required', 'date', 'before_or_equal:now'],
             'notes' => ['nullable', 'string', 'max:2000'],
             'found_items' => ['required', 'array', 'min:1'],
-            'found_items.*.id' => ['nullable', 'integer', 'exists:found_items,id'],
+            'found_items.*.id' => ['nullable', 'integer', 'exists:sweep_items,id'],
             'found_items.*.item_name' => ['required', 'string', 'max:150'],
             'found_items.*.category' => ['nullable', 'string', 'max:80'],
             'found_items.*.description' => ['nullable', 'string', 'max:1000'],

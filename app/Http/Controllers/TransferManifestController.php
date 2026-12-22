@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\FoundItem;
+use App\Models\SweepItem;
 use App\Models\LostReport;
 use App\Models\TransferManifest;
 use Illuminate\Database\Eloquent\Collection;
@@ -187,11 +187,11 @@ class TransferManifestController extends Controller
                 'status' => TransferManifest::STATUS_RECEIVED,
                 'received_at' => now(),
             ]);
-            FoundItem::whereIn(
+            SweepItem::whereIn(
                 'id',
                 $transferManifest->items()->whereNotNull('found_item_id')->pluck('found_item_id')
-            )->where('status', FoundItem::STATUS_IN_CLASS)->update([
-                'status' => FoundItem::STATUS_TRANSFERRED,
+            )->where('status', SweepItem::STATUS_IN_CLASS)->update([
+                'status' => SweepItem::STATUS_TRANSFERRED,
                 'transferred_at' => now(),
             ]);
         });
@@ -226,7 +226,7 @@ class TransferManifestController extends Controller
             'lost_report_ids' => ['nullable', 'array'],
             'lost_report_ids.*' => ['integer', Rule::exists('lost_reports', 'id')],
             'found_item_ids' => ['nullable', 'array'],
-            'found_item_ids.*' => ['integer', Rule::exists('found_items', 'id')],
+            'found_item_ids.*' => ['integer', Rule::exists('sweep_items', 'id')],
         ]);
 
         $ids = $validated['item_ids'] ?? $validated['items'] ?? $validated['lost_report_ids'] ?? [];
@@ -238,9 +238,9 @@ class TransferManifestController extends Controller
             ]);
         }
         if ($foundItemIds !== []) {
-            $availableItems = FoundItem::query()->whereIn('id', $foundItemIds);
+            $availableItems = SweepItem::query()->whereIn('id', $foundItemIds);
             $availableItems->where(function ($query) use ($manifest) {
-                $query->where('status', FoundItem::STATUS_IN_CLASS);
+                $query->where('status', SweepItem::STATUS_IN_CLASS);
                 if ($manifest) {
                     $query->orWhereHas('transferManifestItem', fn ($pivot) => $pivot->where('transfer_manifest_id', $manifest->id));
                 }
@@ -277,7 +277,7 @@ class TransferManifestController extends Controller
             ]);
         }
 
-        foreach (FoundItem::whereIn('id', $foundItemIds)->inClass()->get() as $item) {
+        foreach (SweepItem::whereIn('id', $foundItemIds)->inClass()->get() as $item) {
             $manifest->items()->create([
                 'found_item_id' => $item->id,
                 'item_name' => $item->item_name,
@@ -289,7 +289,7 @@ class TransferManifestController extends Controller
 
     private function availableFoundItems(Request $request, ?TransferManifest $manifest = null): Collection
     {
-        $query = FoundItem::query()
+        $query = SweepItem::query()
             ->with('roomSweep')
             ->whereDoesntHave('transferManifestItem', function ($query) use ($manifest) {
                 if ($manifest) {
@@ -297,7 +297,7 @@ class TransferManifestController extends Controller
                 }
             });
         $query->where(function ($items) use ($manifest) {
-            $items->where('status', FoundItem::STATUS_IN_CLASS);
+            $items->where('status', SweepItem::STATUS_IN_CLASS);
             if ($manifest) {
                 $items->orWhereHas('transferManifestItem', fn ($pivot) => $pivot->where('transfer_manifest_id', $manifest->id));
             }
@@ -311,11 +311,11 @@ class TransferManifestController extends Controller
 
     private function restoreFoundItemsToClass(TransferManifest $manifest): void
     {
-        FoundItem::whereIn(
+        SweepItem::whereIn(
             'id',
             $manifest->items()->whereNotNull('found_item_id')->pluck('found_item_id')
         )->update([
-            'status' => FoundItem::STATUS_IN_CLASS,
+            'status' => SweepItem::STATUS_IN_CLASS,
             'transferred_at' => null,
         ]);
     }

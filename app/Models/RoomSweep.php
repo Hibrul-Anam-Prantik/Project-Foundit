@@ -31,7 +31,7 @@ class RoomSweep extends Model
 
     public function foundItems(): HasMany
     {
-        return $this->hasMany(FoundItem::class);
+        return $this->hasMany(SweepItem::class);
     }
 
     public function scopeForCoordinator(Builder $query, int $coordinatorId): Builder

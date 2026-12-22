@@ -148,6 +148,14 @@ class LostReport extends Model
     }
 
     /**
+     * Mark this lost item report as recovered.
+     */
+    public function markRecovered(): void
+    {
+        $this->update(['status' => self::STATUS_RECOVERED]);
+    }
+
+    /**
      * Resolve public URL for the uploaded photo if one exists.
      */
     public function getPhotoUrlAttribute(): ?string
@@ -199,13 +207,13 @@ class LostReport extends Model
         try {
             if (Schema::hasTable('categories')) {
                 $rows = DB::table('categories')
-                    ->where('is_active', true)
                     ->orderBy('name')
-                    ->pluck('name', 'slug')
+                    ->pluck('name')
+                    ->mapWithKeys(fn ($name) => [\Illuminate\Support\Str::slug($name) => $name])
                     ->toArray();
 
                 if (! empty($rows)) {
-                    return $rows;
+                    return $rows + self::DEFAULT_CATEGORIES;
                 }
             }
         } catch (\Throwable) {

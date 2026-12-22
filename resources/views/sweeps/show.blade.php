@@ -11,7 +11,7 @@
         <h2>Items recorded ({{ $sweep->foundItems->count() }})</h2>
         <ul class="tm-item-list">
             @forelse($sweep->foundItems as $item)
-                <li><span><strong>{{ $item->item_name }}</strong> · {{ $item->category ?: 'Uncategorized' }}</span><span>{{ \App\Models\FoundItem::STATUSES[$item->status] }}</span></li>
+                <li><span><strong>{{ $item->item_name }}</strong> · {{ $item->category ?: 'Uncategorized' }}</span><span>{{ \App\Models\SweepItem::STATUSES[$item->status] }}</span></li>
             @empty
                 <li>No items were recorded in this sweep.</li>
             @endforelse

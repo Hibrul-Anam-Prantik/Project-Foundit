@@ -2,7 +2,7 @@
 
 namespace Tests\Feature;
 
-use App\Models\FoundItem;
+use App\Models\SweepItem;
 use App\Models\RoomSweep;
 use App\Models\TransferManifest;
 use App\Models\User;
@@ -38,7 +38,7 @@ class RoomSweepTest extends TestCase
         $sweep = RoomSweep::with('foundItems')->firstOrFail();
         $this->assertSame($coordinator->id, $sweep->coordinator_id);
         $this->assertCount(2, $sweep->foundItems);
-        $this->assertSame(FoundItem::STATUS_IN_CLASS, $sweep->foundItems[0]->status);
+        $this->assertSame(SweepItem::STATUS_IN_CLASS, $sweep->foundItems[0]->status);
 
         $this->actingAs($coordinator)
             ->get(route('sweeps.index'))
@@ -70,9 +70,9 @@ class RoomSweepTest extends TestCase
             ->assertRedirect(route('sweeps.edit', $sweep));
 
         $this->assertDatabaseHas('room_sweeps', ['id' => $sweep->id, 'class_name' => 'CS 4C']);
-        $this->assertDatabaseHas('found_items', ['id' => $sweep->foundItems[0]->id, 'item_name' => 'Blue water bottle - updated']);
-        $this->assertDatabaseMissing('found_items', ['id' => $sweep->foundItems[1]->id]);
-        $this->assertDatabaseHas('found_items', ['room_sweep_id' => $sweep->id, 'item_name' => 'Notebook']);
+        $this->assertDatabaseHas('sweep_items', ['id' => $sweep->foundItems[0]->id, 'item_name' => 'Blue water bottle - updated']);
+        $this->assertDatabaseMissing('sweep_items', ['id' => $sweep->foundItems[1]->id]);
+        $this->assertDatabaseHas('sweep_items', ['room_sweep_id' => $sweep->id, 'item_name' => 'Notebook']);
     }
 
     public function test_sweeps_are_private_to_the_coordinator_and_students_cannot_access_them(): void
@@ -137,7 +137,7 @@ class RoomSweepTest extends TestCase
             ->assertRedirect();
 
         $manifest = TransferManifest::firstOrFail();
-        $this->assertSame(FoundItem::STATUS_IN_CLASS, $foundItem->fresh()->status);
+        $this->assertSame(SweepItem::STATUS_IN_CLASS, $foundItem->fresh()->status);
         $this->assertDatabaseHas('transfer_manifest_items', [
             'transfer_manifest_id' => $manifest->id,
             'found_item_id' => $foundItem->id,
@@ -147,7 +147,7 @@ class RoomSweepTest extends TestCase
             ->patch(route('transfer-manifests.receive', $manifest))
             ->assertRedirect();
 
-        $this->assertSame(FoundItem::STATUS_TRANSFERRED, $foundItem->fresh()->status);
+        $this->assertSame(SweepItem::STATUS_TRANSFERRED, $foundItem->fresh()->status);
         $this->assertNotNull($foundItem->fresh()->transferred_at);
 
         $this->actingAs($coordinator)
@@ -163,6 +163,6 @@ class RoomSweepTest extends TestCase
             ])
             ->assertRedirect(route('sweeps.edit', $sweep));
 
-        $this->assertSame(FoundItem::STATUS_TRANSFERRED, $foundItem->fresh()->status);
+        $this->assertSame(SweepItem::STATUS_TRANSFERRED, $foundItem->fresh()->status);
     }
 }

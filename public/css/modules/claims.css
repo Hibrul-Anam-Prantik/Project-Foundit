@@ -1,0 +1,294 @@
+/* ==========================================================
+   Module R17: Claim Requests Stylesheet (Isolated)
+   Extends FoundIT design tokens from /css/style.css without
+   modifying shared stylesheets to prevent Git merge conflicts.
+   ========================================================== */
+
+.cl-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.cl-main {
+    flex: 1;
+    width: 100%;
+    max-width: 1280px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+.cl-header-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.cl-title-block h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 0.25rem;
+}
+
+.cl-title-block p { color: #6b7280; font-size: 0.95rem; }
+
+.cl-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.15rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.cl-btn-primary { background: var(--primary-color); color: #fff; }
+.cl-btn-primary:hover { background: #00477a; }
+
+.cl-btn-success { background: var(--success-color); color: #fff; }
+.cl-btn-success:hover { background: #3e9142; }
+
+.cl-btn-outline { background: #fff; color: #374151; border-color: #d1d5db; }
+.cl-btn-outline:hover { background: #f3f4f6; }
+
+.cl-btn-danger { background: #dc2626; color: #fff; }
+.cl-btn-danger:hover { background: #b91c1c; }
+
+.cl-btn-sm { padding: 0.45rem 0.85rem; font-size: 0.85rem; }
+
+/* Alerts */
+.cl-alert {
+    padding: 0.85rem 1.1rem;
+    border-radius: 8px;
+    margin-bottom: 1.25rem;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.cl-alert-success { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+.cl-alert-error   { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+
+/* Summary Stat Cards */
+.cl-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+}
+
+.cl-stat-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 1.1rem 1.25rem;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--primary-color);
+}
+
+.cl-stat-card.pending   { border-left-color: #e67e22; }
+.cl-stat-card.approved  { border-left-color: var(--success-color); }
+.cl-stat-card.rejected  { border-left-color: #dc2626; }
+.cl-stat-card.cancelled { border-left-color: #6b7280; }
+
+.cl-stat-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.cl-stat-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #111827;
+    margin-top: 0.25rem;
+}
+
+/* Filter Bar */
+.cl-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    background: #fff;
+    padding: 1.1rem 1.25rem;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    margin-bottom: 1.75rem;
+    align-items: center;
+}
+
+.cl-filter-bar input[type="search"],
+.cl-filter-bar select {
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    background: #fff;
+}
+
+.cl-filter-bar input[type="search"] { flex: 2 1 240px; }
+.cl-filter-bar select { flex: 1 1 160px; }
+
+/* Table List */
+.cl-panel {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    padding: 1.5rem;
+}
+
+.cl-table-wrap { overflow-x: auto; }
+
+.cl-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+}
+
+.cl-table th,
+.cl-table td {
+    padding: 0.85rem 0.9rem;
+    text-align: left;
+    border-bottom: 1px solid #f3f4f6;
+    vertical-align: middle;
+}
+
+.cl-table th {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #6b7280;
+    background: #f9fafb;
+}
+
+.cl-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.cl-badge-pending   { background: #e67e22; }
+.cl-badge-approved  { background: var(--success-color); }
+.cl-badge-rejected  { background: #dc2626; }
+.cl-badge-cancelled { background: #6b7280; }
+
+/* Forms */
+.cl-field { margin-bottom: 1.25rem; }
+
+.cl-field label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #374151;
+    margin-bottom: 0.4rem;
+}
+
+.cl-field input[type="file"],
+.cl-field select,
+.cl-field textarea {
+    width: 100%;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: #111827;
+    background: #fff;
+}
+
+.cl-field textarea:focus,
+.cl-field select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 90, 156, 0.12);
+}
+
+.cl-field-error { color: #dc2626; font-size: 0.82rem; margin-top: 0.3rem; }
+.cl-field-hint  { color: #6b7280; font-size: 0.82rem; margin-top: 0.3rem; }
+
+.cl-form-footer {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+}
+
+/* Detail Grid */
+.cl-detail-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.cl-meta-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1rem 0 1.25rem;
+    padding: 1rem;
+    background: #f9fafb;
+    border-radius: 8px;
+}
+
+.cl-meta-item span {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+}
+
+.cl-meta-item strong { color: #111827; font-size: 0.95rem; }
+
+.cl-review-box {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin-top: 1.25rem;
+}
+
+.cl-empty {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    padding: 3rem 1.5rem;
+    text-align: center;
+    color: #6b7280;
+}
+
+.cl-empty i {
+    font-size: 2.75rem;
+    color: var(--primary-color);
+    opacity: 0.55;
+    margin-bottom: 0.75rem;
+}
+
+.cl-pagination {
+    margin-top: 1.5rem;
+    display: flex;
+    justify-content: center;
+}
+
+@media (max-width: 768px) {
+    .cl-detail-grid,
+    .cl-meta-list {
+        grid-template-columns: 1fr;
+    }
+}

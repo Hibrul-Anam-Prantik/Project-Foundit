@@ -1,24 +1,12 @@
 @php
-    // One navbar for the whole app. Students land on their lost reports;
-    // security/admin/coordinator land on the notice board.
     $role = auth()->user()->role;
     $hasNoticeBoard = Route::has('notices.index');
 
-    // R13 and R11 are demoed on their own, so their pages must not link to
-    // other modules. The logo still works and points back to that module.
-    $onLocations = request()->routeIs('locations.*');
-    $onBins = request()->routeIs('bins.*');
-
-    $showNoticeBoard = $hasNoticeBoard && ! $onLocations && ! $onBins;
-    $noticeBoardUrl = $hasNoticeBoard ? route('notices.index') : route('lost-reports.index');
-
-    if ($onLocations) {
-        $homeUrl = route('locations.index');
-    } elseif ($onBins) {
-        $homeUrl = route('bins.index');
-    } else {
-        $homeUrl = $role === 'student' ? route('lost-reports.index') : $noticeBoardUrl;
-    }
+    $homeUrl = match ($role) {
+        'student' => route('lost-reports.index'),
+        'security' => route('found-items.index'),
+        default => route('notices.index'),
+    };
 @endphp
 
 <header>
@@ -28,12 +16,26 @@
         </div>
 
         <div class="nav-links">
-            @if ($showNoticeBoard)
+            @if (in_array($role, ['student', 'security'], true))
+                <a href="{{ route('found-items.index') }}" class="nav-btn">Found Items</a>
+                <a href="{{ route('claims.index') }}" class="nav-btn">{{ $role === 'security' ? 'Claim Reviews' : 'My Claims' }}</a>
+            @endif
+            @if ($role === 'student')
+                <a href="{{ route('bounties.index') }}" class="nav-btn">Bounty Board</a>
+                <a href="{{ route('profile.show') }}" class="nav-btn">Profile</a>
+            @endif
+            @if ($role === 'admin')
+                <a href="{{ route('locations.index') }}" class="nav-btn">Locations</a>
+            @endif
+            @if (in_array($role, ['security', 'admin'], true))
+                <a href="{{ route('bins.index') }}" class="nav-btn">Storage Bins</a>
+            @endif
+            @if ($hasNoticeBoard)
                 <a href="{{ route('notices.index') }}" class="nav-btn">
                     <i class="fas fa-bullhorn"></i> Notice Board
                 </a>
             @endif
-            @if (Route::has('transfer-manifests.index'))
+            @if ($role !== 'student')
                 <a href="{{ route('transfer-manifests.index') }}" class="nav-btn" style="color: var(--primary-color);">
                     <i class="fas fa-truck-moving"></i> Transfer Manifests
                 </a>
@@ -45,7 +47,7 @@
             @endif
             @if (Route::has('found-posts.index'))
                 <a href="{{ route('found-posts.index') }}" class="nav-btn" style="color: var(--primary-color);">
-                    <i class="fas fa-box-open"></i> Found Items
+                    <i class="fas fa-box-open"></i> Found Posts
                 </a>
             @endif
             @if (in_array($role, ['coordinator', 'admin'], true) && Route::has('department-assets.index'))

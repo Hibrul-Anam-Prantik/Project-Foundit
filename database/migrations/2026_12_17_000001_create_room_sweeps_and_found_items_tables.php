@@ -20,7 +20,7 @@ return new class extends Migration
             $table->index(['coordinator_id', 'swept_at']);
         });
 
-        Schema::create('found_items', function (Blueprint $table) {
+        Schema::create('sweep_items', function (Blueprint $table) {
             $table->id();
             $table->foreignId('room_sweep_id')->constrained('room_sweeps')->cascadeOnDelete();
             $table->string('item_name', 150);
@@ -37,7 +37,7 @@ return new class extends Migration
             $table->foreignId('found_item_id')
                 ->nullable()
                 ->unique()
-                ->constrained('found_items')
+                ->constrained('sweep_items')
                 ->nullOnDelete();
         });
     }
@@ -49,7 +49,7 @@ return new class extends Migration
             $table->dropConstrainedForeignId('found_item_id');
         });
 
-        Schema::dropIfExists('found_items');
+        Schema::dropIfExists('sweep_items');
         Schema::dropIfExists('room_sweeps');
     }
 };

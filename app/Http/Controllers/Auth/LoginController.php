@@ -67,7 +67,11 @@ class LoginController extends Controller
             return route('lost-reports.index');
         }
 
-        // Security/admin/coordinator land on the notice board when R9 exists.
+        if ($role === 'security') {
+            return route('found-items.index');
+        }
+
+        // Admin/coordinator land on the notice board when R9 exists.
         if (Route::has('notices.index')) {
             return route('notices.index');
         }

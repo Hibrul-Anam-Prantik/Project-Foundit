@@ -35,6 +35,6 @@ class TransferManifestItem extends Model
 
     public function foundItem(): BelongsTo
     {
-        return $this->belongsTo(FoundItem::class);
+        return $this->belongsTo(SweepItem::class);
     }
 }
