@@ -2,11 +2,18 @@
     $role = auth()->user()->role;
     $hasNoticeBoard = Route::has('notices.index');
 
-    $homeUrl = match ($role) {
-        'student' => route('lost-reports.index'),
-        'security' => route('found-items.index'),
-        default => route('notices.index'),
-    };
+    // R20 is demoed on its own, so its pages must not link to other modules.
+    // The logo still works and points back to the shift roster.
+    $onShifts = request()->routeIs('shifts.*');
+    $showNoticeBoard = $hasNoticeBoard && ! $onShifts;
+
+    $homeUrl = $onShifts
+        ? route('shifts.index')
+        : match ($role) {
+            'student' => route('lost-reports.index'),
+            'security' => route('found-items.index'),
+            default => route('notices.index'),
+        };
 @endphp
 
 <header>
@@ -30,7 +37,7 @@
             @if (in_array($role, ['security', 'admin'], true))
                 <a href="{{ route('bins.index') }}" class="nav-btn">Storage Bins</a>
             @endif
-            @if ($hasNoticeBoard)
+            @if ($showNoticeBoard)
                 <a href="{{ route('notices.index') }}" class="nav-btn">
                     <i class="fas fa-bullhorn"></i> Notice Board
                 </a>
