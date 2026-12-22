@@ -47,8 +47,8 @@ class R9NoticeTest extends TestCase
             ->assertSee('Post a Notice');
 
         $response = $this->actingAs($security)->post(route('notices.store'), [
-            'title' => 'Water outage in UB2',
-            'body' => 'Water will be shut off in UB2 from 2pm to 5pm today.',
+            'title' => 'Water outage in Main Campus',
+            'body' => 'Water will be shut off in Main Campus from 2pm to 5pm today.',
             'is_pinned' => '1',
         ]);
 
@@ -58,13 +58,13 @@ class R9NoticeTest extends TestCase
         $this->assertSame($security->id, $notice->posted_by_id);
         $this->assertTrue($notice->is_pinned);
         $this->assertNotNull($notice->posted_at);
-        $this->assertDatabaseHas('notices', ['title' => 'Water outage in UB2']);
+        $this->assertDatabaseHas('notices', ['title' => 'Water outage in Main Campus']);
 
         // The edit form must also render for a security user.
         $this->actingAs($security)
             ->get(route('notices.edit', $notice))
             ->assertOk()
-            ->assertSee('Water outage in UB2');
+            ->assertSee('Water outage in Main Campus');
     }
 
     public function test_security_can_pin_unpin_update_and_delete_a_notice(): void

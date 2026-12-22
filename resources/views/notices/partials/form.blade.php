@@ -11,7 +11,7 @@
             maxlength="150"
             required
             value="{{ old('title', $editing ? $notice->title : '') }}"
-            placeholder="e.g., Water outage in UB2 today"
+            placeholder="e.g., Water outage in Main Campus today"
         >
         @error('title')
             <div class="nt-field-error">{{ $message }}</div>

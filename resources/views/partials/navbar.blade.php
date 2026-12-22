@@ -3,8 +3,22 @@
     // security/admin/coordinator land on the notice board.
     $role = auth()->user()->role;
     $hasNoticeBoard = Route::has('notices.index');
+
+    // R13 and R11 are demoed on their own, so their pages must not link to
+    // other modules. The logo still works and points back to that module.
+    $onLocations = request()->routeIs('locations.*');
+    $onBins = request()->routeIs('bins.*');
+
+    $showNoticeBoard = $hasNoticeBoard && ! $onLocations && ! $onBins;
     $noticeBoardUrl = $hasNoticeBoard ? route('notices.index') : route('lost-reports.index');
-    $homeUrl = $role === 'student' ? route('lost-reports.index') : $noticeBoardUrl;
+
+    if ($onLocations) {
+        $homeUrl = route('locations.index');
+    } elseif ($onBins) {
+        $homeUrl = route('bins.index');
+    } else {
+        $homeUrl = $role === 'student' ? route('lost-reports.index') : $noticeBoardUrl;
+    }
 @endphp
 
 <header>
@@ -14,8 +28,8 @@
         </div>
 
         <div class="nav-links">
-            @if ($hasNoticeBoard)
-                <a href="{{ route('notices.index') }}" class="nav-btn" style="color: var(--primary-color);">
+            @if ($showNoticeBoard)
+                <a href="{{ route('notices.index') }}" class="nav-btn">
                     <i class="fas fa-bullhorn"></i> Notice Board
                 </a>
             @endif
@@ -56,7 +70,7 @@
             @endif
 
             @if ($role === 'student')
-                <a href="{{ route('lost-reports.index') }}" class="nav-btn" style="color: var(--primary-color);">
+                <a href="{{ route('lost-reports.index') }}" class="nav-btn">
                     <i class="fas fa-list-ul"></i> My Lost Reports
                 </a>
                 <a href="{{ route('lost-reports.create') }}" class="nav-btn post-lost">
@@ -66,11 +80,6 @@
         </div>
 
         <div class="nav-user">
-            <div id="user-info" style="font-size:0.9rem; color:#555; display:flex; flex-direction:column; align-items:flex-end;">
-                <span class="email">{{ auth()->user()->name }}</span>
-                <span class="role">{{ ucfirst(auth()->user()->role) }} &bull; {{ auth()->user()->student_id ?? auth()->user()->email }}</span>
-            </div>
-
             <form method="POST" action="{{ route('logout') }}" style="display:inline;">
                 @csrf
                 <button type="submit" class="nav-icon" title="Logout" style="background:none; border:none; cursor:pointer;">

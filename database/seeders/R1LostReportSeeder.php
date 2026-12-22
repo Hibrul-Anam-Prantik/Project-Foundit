@@ -33,7 +33,7 @@ class R1LostReportSeeder extends Seeder
                 'category' => 'electronics',
                 'description' => 'USB-C 65W charger with a small white sticker on the adapter brick.',
                 'lost_date' => now()->subDays(2)->toDateString(),
-                'location' => 'UB2 Building - Room 204',
+                'location' => 'Main Campus - 08A-10C',
                 'status' => LostReport::STATUS_SEARCHING,
             ]
         );
@@ -44,7 +44,7 @@ class R1LostReportSeeder extends Seeder
                 'category' => 'electronics',
                 'description' => 'Black scientific calculator with initials written on the back slide cover.',
                 'lost_date' => now()->subDays(5)->toDateString(),
-                'location' => 'Library (Level 3)',
+                'location' => 'Main Campus - Ayesha Abed Library',
                 'status' => LostReport::STATUS_MATCHED,
             ]
         );

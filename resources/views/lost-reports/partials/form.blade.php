@@ -57,7 +57,7 @@
             name="location"
             list="campus-locations"
             value="{{ old('location', $report->location ?? '') }}"
-            placeholder="e.g., UB2 Room 204 or Main Cafeteria"
+            placeholder="e.g., 08A-10C or Main Cafeteria"
             required
             maxlength="255"
         >
