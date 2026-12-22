@@ -6,7 +6,7 @@
     @include('partials.navbar')
     <main class="bn-main">
         <div class="bn-header">
-            <div><h1>User Bans</h1><p>Manage users blocked from submitting new reports.</p></div>
+            <div><h1>User Bans</h1><p>Manage users blocked from submitting new reports or claims.</p></div>
             <a class="bn-btn bn-btn-primary" href="{{ route('bans.create') }}">Create Ban</a>
         </div>
         @if(session('status_message'))<div class="bn-alert">{{ session('status_message') }}</div>@endif

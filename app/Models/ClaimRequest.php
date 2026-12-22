@@ -19,6 +19,20 @@ class ClaimRequest extends Model
 {
     use HasFactory;
 
+    protected static function booted(): void
+    {
+        static::updated(function (self $claim) {
+            if (! $claim->wasChanged('status') || ! in_array($claim->status, [self::STATUS_APPROVED, self::STATUS_REJECTED], true)) {
+                return;
+            }
+
+            $message = "Claim #{$claim->id} was {$claim->status}.";
+            AuditLog::record(AuditLog::EVENT_CLAIM_RESOLUTION, $message, $claim,
+                ['status' => $claim->getOriginal('status')], ['status' => $claim->status]);
+            NotificationPreference::alert($claim->claimant_id, 'email_on_claim_update', $message, route('claims.show', $claim));
+        });
+    }
+
     public const STATUS_PENDING = 'pending';
     public const STATUS_APPROVED = 'approved';
     public const STATUS_REJECTED = 'rejected';

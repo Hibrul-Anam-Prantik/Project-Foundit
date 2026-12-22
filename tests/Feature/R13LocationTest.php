@@ -42,9 +42,7 @@ class R13LocationTest extends TestCase
     {
         $admin = User::factory()->create(['role' => 'admin']);
 
-        $building = Building::factory()->create([
-            'name' => 'Main Campus',
-        ]);
+        $building = Building::where('name', 'Main Campus')->firstOrFail();
 
         Room::factory()->create([
             'building_id' => $building->id,
@@ -107,7 +105,7 @@ class R13LocationTest extends TestCase
     public function test_add_room_page_lists_buildings_and_starts_empty(): void
     {
         $admin = User::factory()->create(['role' => 'admin']);
-        Building::factory()->create(['name' => 'Main Campus']);
+        Building::where('name', 'Main Campus')->firstOrFail();
 
         $response = $this->actingAs($admin)->get(route('locations.rooms.create'));
 
@@ -187,9 +185,7 @@ class R13LocationTest extends TestCase
 
     public function test_locations_are_used_as_lost_report_suggestions(): void
     {
-        $building = Building::factory()->create([
-            'name' => 'Main Campus',
-        ]);
+        $building = Building::where('name', 'Main Campus')->firstOrFail();
 
         Room::factory()->create([
             'building_id' => $building->id,
@@ -197,6 +193,7 @@ class R13LocationTest extends TestCase
             'room_number' => '08A-10C',
         ]);
 
+        $this->assertContains('Main Campus - 08A-10C', \App\Models\FoundItem::availableLocations());
         $this->assertContains(
             'Main Campus - 08A-10C',
             LostReport::availableLocations()

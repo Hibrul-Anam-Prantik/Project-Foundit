@@ -13,8 +13,8 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::middleware(['auth', 'role:student'])->group(function () {
-    Route::get('claims/create', [ClaimRequestController::class, 'create'])->name('claims.create');
-    Route::post('claims', [ClaimRequestController::class, 'store'])->name('claims.store');
+    Route::get('claims/create', [ClaimRequestController::class, 'create'])->middleware('not-banned')->name('claims.create');
+    Route::post('claims', [ClaimRequestController::class, 'store'])->middleware('not-banned')->name('claims.store');
     Route::get('claims/{claim}/edit', [ClaimRequestController::class, 'edit'])->name('claims.edit');
     Route::put('claims/{claim}', [ClaimRequestController::class, 'update'])->name('claims.update');
     Route::patch('claims/{claim}/cancel', [ClaimRequestController::class, 'cancel'])->name('claims.cancel');

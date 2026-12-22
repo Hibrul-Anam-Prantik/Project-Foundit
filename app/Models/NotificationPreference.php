@@ -33,6 +33,20 @@ class NotificationPreference extends Model
         'email_on_claim_update' => 'boolean',
     ];
 
+    public static function alert(int $userId, string $preference, string $message, string $url): void
+    {
+        \Illuminate\Support\Facades\DB::afterCommit(function () use ($userId, $preference, $message, $url) {
+            try {
+                if (self::forUser($userId)->$preference) {
+                    User::find($userId)?->notify(new \App\Notifications\StudentAlert($message, $url));
+                }
+            } catch (\Throwable $exception) {
+                // A mail outage must not undo a completed claim decision.
+                report($exception);
+            }
+        });
+    }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

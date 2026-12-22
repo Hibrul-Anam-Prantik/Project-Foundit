@@ -261,7 +261,7 @@ class ClaimRequestController extends Controller
                 ->where('found_item_id', $lockedItem->id)
                 ->where('id', '!=', $lockedClaim->id)
                 ->where('status', ClaimRequest::STATUS_PENDING)
-                ->update([
+                ->lockForUpdate()->get()->each->update([
                     'status' => ClaimRequest::STATUS_REJECTED,
                     'reviewed_by' => $staffId,
                     'reviewed_at' => $now,

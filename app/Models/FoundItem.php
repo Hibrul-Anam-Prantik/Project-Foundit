@@ -22,6 +22,16 @@ class FoundItem extends Model
 {
     use HasFactory;
 
+    protected static function booted(): void
+    {
+        static::saved(function (self $item) {
+            if ($item->lost_report_id && $item->isDirty('lost_report_id') && ($report = $item->lostReport()->first())) {
+                NotificationPreference::alert($report->user_id, 'email_on_match',
+                    "A found item was linked to your lost report #{$report->id}.", route('found-items.show', $item));
+            }
+        });
+    }
+
     public const STATUS_AVAILABLE = 'available';
     public const STATUS_CLAIMED = 'claimed';
     public const STATUS_HANDED_OVER = 'handed_over';
@@ -272,29 +282,9 @@ class FoundItem extends Model
         return self::DEFAULT_CATEGORIES;
     }
 
-    /**
-     * Provide campus location suggestions, adopting R13's `buildings` table if present.
-     *
-     * @return array<int, string>
-     */
     public static function availableLocations(): array
     {
-        try {
-            if (Schema::hasTable('buildings')) {
-                $buildings = DB::table('buildings')
-                    ->orderBy('name')
-                    ->pluck('name')
-                    ->toArray();
-
-                if (! empty($buildings)) {
-                    return $buildings;
-                }
-            }
-        } catch (\Throwable) {
-            // Fall back safely before R13 is migrated
-        }
-
-        return self::DEFAULT_LOCATIONS;
+        return LostReport::availableLocations();
     }
 
     /**

@@ -15,8 +15,8 @@ class EnsureUserIsNotBanned
 
         if ($activeBan) {
             $message = $activeBan->expires_at
-                ? 'Your account is banned from submitting reports until '.$activeBan->expires_at->format('M j, Y g:i A').'.'
-                : 'Your account is permanently banned from submitting reports.';
+                ? 'Your account is banned from submitting reports or claims until '.$activeBan->expires_at->format('M j, Y g:i A').'.'
+                : 'Your account is permanently banned from submitting reports or claims.';
 
             abort(403, $message);
         }

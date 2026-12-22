@@ -13,5 +13,8 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::middleware(['auth', 'role:student,security'])->group(function () {
-    Route::resource('found-items', FoundItemController::class);
+    Route::middleware('not-banned')->group(function () {
+        Route::resource('found-items', FoundItemController::class)->only(['create', 'store']);
+    });
+    Route::resource('found-items', FoundItemController::class)->except(['create', 'store']);
 });

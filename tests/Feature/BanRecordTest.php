@@ -103,6 +103,11 @@ class BanRecordTest extends TestCase
             'expires_at' => now()->addDays(7),
         ]);
 
+        foreach (['claims', 'found-items'] as $resource) {
+            $this->actingAs($student)->get(route($resource.'.create'))->assertForbidden();
+            $this->actingAs($student)->post(route($resource.'.store'), [])->assertForbidden();
+        }
+
         $this->actingAs($student)
             ->get(route('lost-reports.create'))
             ->assertForbidden();
