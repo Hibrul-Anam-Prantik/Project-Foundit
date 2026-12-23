@@ -274,11 +274,12 @@ class R20ShiftTest extends TestCase
         $this->actingAs($coordinator)
             ->get(route('shifts.index'))
             ->assertOk()
-            ->assertSee('ID '.$coordinator->id.' - CSE')
             ->assertSee('My Shifts')
             ->assertSee('Add Shift')
             ->assertSee(route('shifts.edit', $mine))
             ->assertSee(route('shifts.destroy', $mine))
+            ->assertDontSee('<th>Coordinator</th>', false)
+            ->assertDontSee('ID '.$coordinator->id.' - CSE')
             ->assertDontSee('ID '.$other->id.' - EEE')
             ->assertDontSee(route('shifts.edit', $theirs))
             ->assertDontSee(route('shifts.destroy', $theirs));

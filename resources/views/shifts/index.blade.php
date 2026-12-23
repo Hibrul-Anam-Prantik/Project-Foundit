@@ -72,7 +72,9 @@
                             <tr>
                                 <th>Date</th>
                                 <th>Time</th>
-                                <th>Coordinator</th>
+                                @if ($isAdmin)
+                                    <th>Coordinator</th>
+                                @endif
                                 <th>Actions</th>
                             </tr>
                         </thead>
@@ -81,7 +83,9 @@
                                 <tr>
                                     <td class="sh-date">{{ $shift->shift_date->format('D, d M Y') }}</td>
                                     <td class="sh-time">{{ $shift->startLabel() }} &ndash; {{ $shift->endLabel() }}</td>
-                                    <td>ID {{ $shift->coordinator->id }} - {{ $shift->coordinator->department ?: '—' }}</td>
+                                    @if ($isAdmin)
+                                        <td>ID {{ $shift->coordinator->id }} - {{ $shift->coordinator->department ?: '—' }}</td>
+                                    @endif
                                     <td>
                                         <div class="sh-actions">
                                             <a href="{{ route('shifts.edit', $shift) }}" class="sh-btn sh-btn-sm sh-btn-outline">
