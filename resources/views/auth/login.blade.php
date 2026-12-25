@@ -49,6 +49,7 @@
                 </div>
                 <!-- Submit button uses the standard .submit-btn style -->
                 <button type="submit" class="submit-btn" style="width: 100%; margin-bottom: 1.5rem;">Log In</button>
+                New to FoundIT? <a href="{{ route('register') }}">Sign up</a>
                 <p class="divider-text">OR</p>
             </form>
 

@@ -92,7 +92,8 @@
             <form method="POST" action="{{ route('logout') }}" style="display:inline;">
                 @csrf
                 <button type="submit" class="nav-icon" title="Logout" style="background:none; border:none; cursor:pointer;">
-                    <i class="fas fa-sign-out-alt"></i>
+                    <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
+                    <span style="font-size:1rem; white-space:nowrap">Log out</span>
                 </button>
             </form>
         </div>

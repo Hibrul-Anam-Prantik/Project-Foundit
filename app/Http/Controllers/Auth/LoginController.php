@@ -33,6 +33,8 @@ class LoginController extends Controller
             'password' => ['required', 'string'],
         ]);
 
+        $credentials['email'] = \App\Models\User::whereRaw('LOWER(email) = ?', [strtolower($credentials['email'])])
+            ->value('email') ?? $credentials['email'];
         if (! Auth::attempt($credentials, $request->boolean('remember'))) {
             return back()
                 ->withErrors(['email' => 'These credentials do not match our records.'])
